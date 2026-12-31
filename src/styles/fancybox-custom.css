@@ -119,3 +119,17 @@
     --fancybox-thumbs-width: 40px;
   }
 }
+
+/* 窄屏为页码和关闭按钮预留空间。 */
+@media (max-width: 400px) {
+  .fancybox__container .f-carousel__toolbar {
+    --f-button-width: min(46px, 11.5vw);
+    --f-counter-padding: 0;
+    --f-counter-gap: 2px;
+  }
+}
+
+/* 让灯箱按预览尺寸布局，保留照片比例和原有的窗口边界。 */
+.fancybox__slide .f-panzoom__wrapper > img.f-panzoom__content.is-clone {
+  width: 100vw;
+}

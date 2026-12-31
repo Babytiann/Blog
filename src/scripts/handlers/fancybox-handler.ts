@@ -3,6 +3,8 @@
  * 管理图片灯箱的初始化和清理
  */
 
+import type { PanzoomInstance } from "@fancyapps/ui";
+
 import {
 	FANCYBOX_SELECTORS,
 	getDefaultFancyboxConfig,
@@ -75,13 +77,46 @@ export class FancyboxHandler {
 
 		const commonConfig = getDefaultFancyboxConfig();
 
+		// Fancybox 默认以原图尺寸为上限。给没有单独预览源的小图预留放大空间。
+		for (const image of document.querySelectorAll<HTMLImageElement>(
+			".custom-md figure img[width][height]:not([data-src], [data-width], [data-height])",
+		)) {
+			const width = Number(image.getAttribute("width"));
+			const height = Number(image.getAttribute("height"));
+			const longest = Math.max(width, height);
+			if (width > 0 && height > 0 && longest < 800) {
+				const scale = Math.min(3, 1200 / longest);
+				image.dataset.width = String(width * scale);
+				image.dataset.height = String(height * scale);
+			}
+		}
+
 		// 绑定相册/文章图片
 		this.Fancybox.bind(FANCYBOX_SELECTORS.albumImages, {
 			...commonConfig,
 			groupAll: true,
 			Carousel: {
 				transition: "slide",
-				preload: 2,
+				preload: 1,
+				// 即使图片原始尺寸小于窗口，也允许点击放大并再次点击复位。
+				Zoomable: {
+					Panzoom: {
+						clickAction: (view: PanzoomInstance) =>
+							view.getScale() > 1 ? 1 : 2,
+					},
+				},
+				Toolbar: {
+					display: {
+						right: [
+							"zoomOut",
+							"zoomIn",
+							"autoplay",
+							"fullscreen",
+							"thumbs",
+							"close",
+						],
+					},
+				},
 			},
 		});
 		this.boundSelectors.push(FANCYBOX_SELECTORS.albumImages);
