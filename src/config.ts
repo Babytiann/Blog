@@ -404,7 +404,7 @@ export const shareConfig: ShareConfig = {
 
 export const announcementConfig: AnnouncementConfig = {
 	title: "", // 公告标题，填空使用i18n字符串Key.announcement
-	content: "hi~, 本站已经成功迁移啦", // 公告内容
+	content: "", // 公告内容
 	closable: true, // 允许用户关闭公告
 	link: {
 		enable: true, // 启用链接
@@ -533,9 +533,9 @@ export const sidebarLayoutConfig: SidebarLayoutConfig = {
 
 	// 侧栏组件布局配置
 	components: {
-		right: ["profile", "announcement", "tags"],
+		right: ["profile", "tags"],
 		left: ["site-stats", "calendar", "categories"],
-		drawer: ["profile", "announcement", "categories", "tags"],
+		drawer: ["profile", "categories", "tags"],
 	},
 
 	// 默认动画配置
